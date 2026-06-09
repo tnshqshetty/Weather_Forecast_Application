@@ -1,100 +1,251 @@
-# Weather Forecast Web Application
+# 🌦️ Weather Forecast Application
 
-A production-ready full-stack weather dashboard built with React, TypeScript, Tailwind CSS, Framer Motion, Zustand, Node.js, and Express.
+A full-stack weather forecasting web application that provides real-time weather conditions, hourly forecasts, multi-day forecasts, weather alerts, and location-based weather information.
 
-## Features
+Built using React, TypeScript, Tailwind CSS, Node.js, and Express, with weather data powered by WeatherAPI.
+
+---
+
+## 📖 Overview
+
+This application allows users to search for weather information for cities around the world, view detailed forecasts, track favorite locations, and access weather data based on their current location.
+
+The project follows a full-stack architecture with a React frontend and an Express backend that securely handles WeatherAPI requests, keeping API keys protected from the client.
+
+---
+
+## ✨ Features
 
 - Search weather by city name
 - Current weather conditions
-- 7-day forecast when supported by your WeatherAPI.com plan
+- Multi-day weather forecast
 - Next 24 hours hourly forecast
 - Browser geolocation weather lookup
+- Dark / Light theme support
 - Celsius / Fahrenheit toggle
-- Recent searches and favorite cities in localStorage
-- Dark / light theme
-- Weather alerts when returned by WeatherAPI.com
-- Responsive, animated dashboard UI
-- Backend API key protection, validation, rate limiting, CORS, and in-memory caching
+- Favorite cities
+- Recent searches
+- Weather alerts (when available from WeatherAPI)
+- Fully responsive design
+- Smooth animations and modern UI
+- Backend API key protection
+- Rate limiting and caching
+- Input validation and error handling
 
-## Project Structure
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Zustand
+
+### Backend
+
+- Node.js
+- Express
+- TypeScript
+
+### APIs & Services
+
+- WeatherAPI
+
+---
+
+## 📂 Project Structure
 
 ```text
 client/
-  src/
-    components/
-    context/
-    hooks/
-    pages/
-    services/
-    store/
-    types/
-    utils/
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── hooks/
+│   ├── pages/
+│   ├── services/
+│   ├── store/
+│   ├── types/
+│   └── utils/
+
 server/
-  src/
-    config/
-    controllers/
-    middleware/
-    routes/
-    services/
-    types/
+├── src/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   ├── services/
+│   └── types/
 ```
 
-## Setup
+---
 
-1. Install dependencies:
+## 🚀 Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/tnshqshetty/Weather_Forecast_Application.git
+cd Weather_Forecast_Application
+```
+
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-2. Create environment files:
+### 3. Configure Environment Variables
 
-```bash
-cp server/.env.example server/.env
-cp client/.env.example client/.env
+Create the following files:
+
+```text
+server/.env
+client/.env
 ```
 
-3. Add your WeatherAPI.com key to `server/.env`:
+Copy the values from:
 
-```bash
-WEATHERAPI_KEY=your_weatherapi_key_here
+```text
+server/.env.example
+client/.env.example
 ```
 
-4. Run both apps:
+Add your WeatherAPI key to the server environment file:
+
+```env
+WEATHERAPI_KEY=your_api_key_here
+```
+
+### 4. Run the Application
+
+Backend:
 
 ```bash
 npm run dev:server
+```
+
+Frontend:
+
+```bash
 npm run dev:client
 ```
 
-The frontend runs at `http://localhost:5173` and the backend runs at `http://localhost:4000`.
+Frontend URL:
 
-## API Endpoints
+```text
+http://localhost:5173
+```
+
+Backend URL:
+
+```text
+http://localhost:4000
+```
+
+---
+
+## 🔌 API Endpoints
+
+### Current Weather
 
 ```http
 GET /api/weather/current?city=London
+```
+
+### Forecast
+
+```http
 GET /api/weather/forecast?city=London
+```
+
+### Location-Based Forecast
+
+```http
 GET /api/weather/location?lat=51.5072&lon=-0.1276
 ```
 
-Example forecast response:
+### Example Response
 
 ```json
 {
-  "location": { "name": "London", "country": "United Kingdom" },
-  "current": { "tempC": 18.2, "condition": "Partly cloudy" },
-  "daily": [{ "date": "2026-06-04", "maxTempC": 21.5 }],
-  "hourly": [{ "time": "2026-06-04 13:00", "tempC": 18.4 }],
+  "location": {
+    "name": "London",
+    "country": "United Kingdom"
+  },
+  "current": {
+    "tempC": 18.2,
+    "condition": "Partly cloudy"
+  },
+  "daily": [
+    {
+      "date": "2026-06-04",
+      "maxTempC": 21.5
+    }
+  ],
+  "hourly": [
+    {
+      "time": "2026-06-04 13:00",
+      "tempC": 18.4
+    }
+  ],
   "alerts": []
 }
 ```
 
-## Deployment
+---
 
-- Frontend: deploy `client` to Vercel. Set `VITE_API_URL` to your backend URL.
-- Backend: deploy `server` to Render, Railway, or Fly.io. Set `WEATHERAPI_KEY` and `CLIENT_ORIGIN`.
-- Keep the weather API key only on the backend.
+## 🌐 Deployment
 
-## Weather API
+### Frontend
 
-This app uses WeatherAPI.com. Its forecast endpoint returns forecast data based on your subscription plan; the backend requests 7 days and the frontend displays whatever the API returns.
+Recommended platforms:
+
+- Vercel
+- Netlify
+
+### Backend
+
+Recommended platforms:
+
+- Render
+- Railway
+- Fly.io
+
+Required environment variables:
+
+```env
+WEATHERAPI_KEY=
+CLIENT_ORIGIN=
+```
+
+Keep all API keys on the backend and never expose them in frontend code.
+
+---
+
+## 🔮 Future Improvements
+
+- [ ] Search suggestions and autocomplete
+- [ ] Better location disambiguation for cities with identical names
+- [ ] Air Quality Index (AQI) integration
+- [ ] Interactive weather maps
+- [ ] Enhanced PWA support
+- [ ] Multiple saved locations
+- [ ] Additional weather analytics and insights
+
+---
+
+## 👨‍💻 Author
+
+**Tanishq Shetty**
+
+GitHub: https://github.com/tnshqshetty
+
+---
+
+## 📄 License
+
+This project is intended for educational, learning, and portfolio purposes.
